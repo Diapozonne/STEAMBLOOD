@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42278e7dfd2d2ef4396c262aa4fe9224, type: 3}
+  m_Name: MovementSettings
+  m_EditorClassIdentifier: Assembly-CSharp::Steamblood.MovementSettings
+  moveSpeed: 13
+  acceleration: 60
+  deceleration: 70
+  friction: 20
+  airControl: 0.7
+  gravity: 26
+  jumpForce: 10
+  maxJumps: 2
+  maxWallJumps: 2
+  coyoteTime: 0.1
+  jumpBuffer: 0.1
+  jumpElectricityCost: 3
+  weakJumpMultiplier: 0.5
+  chargeDelay: 0.12
+  chargeTimeMax: 1
+  jumpForceMaxBonus: 9
+  chargeWaterBaseCost: 3
+  waterCostMaxBonus: 7
+  dashForce: 30
+  dashUpImpulse: 8
+  maxDashCharges: 2
+  dashCooldown: 1.2
+  dashWaterCost: 5
+  dashFov: 95
+  dashFovDuration: 0.2
+  slideBoost: 10
+  slideDuration: 0.3
+  slideCooldown: 0.4
+  slideElectricityCost: 5
+  slideFrictionTime: 0.5
+  standingHeight: 2
+  slideHeight: 1.2
+  heightRestoreTime: 0.1
+  cameraSlideDrop: 0.6
+  wallRunSpeedMultiplier: 1.2
+  wallRunDurationMax: 1.5
+  wallRunCooldown: 0.5
+  wallRunGravityMultiplier: 0.2
+  wallRunElectricityDrain: 3
+  wallRunCameraRoll: 10
+  wallRunFovBoost: 5
+  normalFov: 75
+  speedFovBoost: 5
+  speedFovBlendTime: 0.3
+  landShakeStrength: 0.3
+  trailDuration: 0.3
+  maxHealth: 100
+  maxWater: 100
+  maxElectricity: 100
+  waterRegen: 2.5
+  electricityRegen: 2
+  finisherThreshold: 0.25
+  finisherHealthGain: 20
+  finisherResourceGain: 15
+  finisherAmmoGain: 3
+  finisherDuration: 2.5
+  finisherRange: 2.4
+  pistolDamage: 10
+  pistolMagazine: 12
+  pistolReserve: 24

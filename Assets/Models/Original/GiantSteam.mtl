@@ -1,0 +1,263 @@
+newmtl m01
+Kd 1.0000 1.0000 1.0000
+Ka 0.1 0.1 0.1
+Ks 0.05 0.05 0.05
+Ns 10
+illum 2
+map_Kd GiantSteam_tex/t01.png
+
+newmtl m02
+Kd 1.0000 1.0000 1.0000
+Ka 0.1 0.1 0.1
+Ks 0.05 0.05 0.05
+Ns 10
+illum 2
+map_Kd GiantSteam_tex/t02.png
+
+newmtl m03
+Kd 1.0000 1.0000 1.0000
+Ka 0.1 0.1 0.1
+Ks 0.05 0.05 0.05
+Ns 10
+illum 2
+map_Kd GiantSteam_tex/t03.png
+
+newmtl m04
+Kd 1.0000 1.0000 1.0000
+Ka 0.1 0.1 0.1
+Ks 0.05 0.05 0.05
+Ns 10
+illum 2
+map_Kd GiantSteam_tex/t04.png
+
+newmtl m05
+Kd 1.0000 1.0000 1.0000
+Ka 0.1 0.1 0.1
+Ks 0.05 0.05 0.05
+Ns 10
+illum 2
+map_Kd GiantSteam_tex/t05.png
+
+newmtl m06
+Kd 1.0000 1.0000 1.0000
+Ka 0.1 0.1 0.1
+Ks 0.05 0.05 0.05
+Ns 10
+illum 2
+map_Kd GiantSteam_tex/t06.png
+
+newmtl m07
+Kd 1.0000 1.0000 1.0000
+Ka 0.1 0.1 0.1
+Ks 0.05 0.05 0.05
+Ns 10
+illum 2
+map_Kd GiantSteam_tex/t07.png
+
+newmtl m08
+Kd 1.0000 1.0000 1.0000
+Ka 0.1 0.1 0.1
+Ks 0.05 0.05 0.05
+Ns 10
+illum 2
+map_Kd GiantSteam_tex/t08.png
+
+newmtl m09
+Kd 1.0000 1.0000 1.0000
+Ka 0.1 0.1 0.1
+Ks 0.05 0.05 0.05
+Ns 10
+illum 2
+map_Kd GiantSteam_tex/t09.png
+
+newmtl m10
+Kd 1.0000 1.0000 1.0000
+Ka 0.1 0.1 0.1
+Ks 0.05 0.05 0.05
+Ns 10
+illum 2
+map_Kd GiantSteam_tex/t10.png
+
+newmtl m11
+Kd 1.0000 1.0000 1.0000
+Ka 0.1 0.1 0.1
+Ks 0.05 0.05 0.05
+Ns 10
+illum 2
+map_Kd GiantSteam_tex/t11.png
+
+newmtl m12
+Kd 1.0000 1.0000 1.0000
+Ka 0.1 0.1 0.1
+Ks 0.05 0.05 0.05
+Ns 10
+illum 2
+map_Kd GiantSteam_tex/t12.png
+
+newmtl m13
+Kd 1.0000 1.0000 1.0000
+Ka 0.1 0.1 0.1
+Ks 0.05 0.05 0.05
+Ns 10
+illum 2
+map_Kd GiantSteam_tex/t13.png
+
+newmtl m14
+Kd 1.0000 1.0000 1.0000
+Ka 0.1 0.1 0.1
+Ks 0.05 0.05 0.05
+Ns 10
+illum 2
+map_Kd GiantSteam_tex/t14.png
+
+newmtl m15
+Kd 1.0000 1.0000 1.0000
+Ka 0.1 0.1 0.1
+Ks 0.05 0.05 0.05
+Ns 10
+illum 2
+map_Kd GiantSteam_tex/t15.png
+
+newmtl m16
+Kd 1.0000 1.0000 1.0000
+Ka 0.1 0.1 0.1
+Ks 0.05 0.05 0.05
+Ns 10
+illum 2
+map_Kd GiantSteam_tex/t16.png
+
+newmtl m17
+Kd 1.0000 1.0000 1.0000
+Ka 0.1 0.1 0.1
+Ks 0.05 0.05 0.05
+Ns 10
+illum 2
+map_Kd GiantSteam_tex/t17.png
+
+newmtl m18
+Kd 1.0000 1.0000 1.0000
+Ka 0.1 0.1 0.1
+Ks 0.05 0.05 0.05
+Ns 10
+illum 2
+map_Kd GiantSteam_tex/t18.png
+
+newmtl m19
+Kd 1.0000 1.0000 1.0000
+Ka 0.1 0.1 0.1
+Ks 0.05 0.05 0.05
+Ns 10
+illum 2
+map_Kd GiantSteam_tex/t19.png
+
+newmtl m20
+Kd 1.0000 1.0000 1.0000
+Ka 0.1 0.1 0.1
+Ks 0.05 0.05 0.05
+Ns 10
+illum 2
+map_Kd GiantSteam_tex/t20.png
+
+newmtl m21
+Kd 1.0000 1.0000 1.0000
+Ka 0.1 0.1 0.1
+Ks 0.05 0.05 0.05
+Ns 10
+illum 2
+map_Kd GiantSteam_tex/t21.png
+
+newmtl m22
+Kd 1.0000 1.0000 1.0000
+Ka 0.1 0.1 0.1
+Ks 0.05 0.05 0.05
+Ns 10
+illum 2
+map_Kd GiantSteam_tex/t22.png
+
+newmtl m23
+Kd 1.0000 1.0000 1.0000
+Ka 0.1 0.1 0.1
+Ks 0.05 0.05 0.05
+Ns 10
+illum 2
+map_Kd GiantSteam_tex/t23.png
+
+newmtl m24
+Kd 1.0000 1.0000 1.0000
+Ka 0.1 0.1 0.1
+Ks 0.05 0.05 0.05
+Ns 10
+illum 2
+map_Kd GiantSteam_tex/t24.png
+
+newmtl m25
+Kd 1.0000 1.0000 1.0000
+Ka 0.1 0.1 0.1
+Ks 0.05 0.05 0.05
+Ns 10
+illum 2
+map_Kd GiantSteam_tex/t25.png
+
+newmtl m26
+Kd 1.0000 1.0000 1.0000
+Ka 0.1 0.1 0.1
+Ks 0.05 0.05 0.05
+Ns 10
+illum 2
+map_Kd GiantSteam_tex/t26.png
+
+newmtl m27
+Kd 1.0000 1.0000 1.0000
+Ka 0.1 0.1 0.1
+Ks 0.05 0.05 0.05
+Ns 10
+illum 2
+map_Kd GiantSteam_tex/t27.png
+
+newmtl m28
+Kd 1.0000 1.0000 1.0000
+Ka 0.1 0.1 0.1
+Ks 0.05 0.05 0.05
+Ns 10
+illum 2
+map_Kd GiantSteam_tex/t08.png
+
+newmtl m29
+Kd 1.0000 1.0000 1.0000
+Ka 0.1 0.1 0.1
+Ks 0.05 0.05 0.05
+Ns 10
+illum 2
+map_Kd GiantSteam_tex/t28.png
+
+
+
+
+# STEAMBLOOD_GREEBLE
+newmtl SB_Brass
+Kd 0.78 0.50 0.16
+Ka 0.22 0.12 0.04
+Ks 0.62 0.46 0.20
+Ns 96
+illum 2
+
+newmtl SB_Iron
+Kd 0.14 0.12 0.10
+Ka 0.03 0.03 0.03
+Ks 0.28 0.28 0.27
+Ns 48
+illum 2
+
+newmtl SB_Neon
+Kd 0.20 0.86 0.90
+Ka 0.04 0.30 0.32
+Ks 0.18 0.55 0.60
+Ns 28
+illum 2
+
+newmtl SB_Amber
+Kd 1.00 0.62 0.18
+Ka 0.35 0.16 0.03
+Ks 0.55 0.32 0.10
+Ns 28
+illum 2

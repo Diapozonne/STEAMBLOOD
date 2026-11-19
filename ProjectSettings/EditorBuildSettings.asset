@@ -6,7 +6,31 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/MainMenu.unity
+    guid: 83dc4d8cd2a10ef439119638fa7f2307
+  - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/Scenes/Level_1_Factory.unity
+    guid: 24b0f8954f7091148aa04dae28ab5f10
+  - enabled: 1
+    path: Assets/Scenes/Level_2_Slums.unity
+    guid: 336c6b200ccdba946965134231d08c8a
+  - enabled: 1
+    path: Assets/Scenes/Level_3_Fortress.unity
+    guid: 2b5568c1f145e71478b611e03d52d1cf
+  - enabled: 1
+    path: Assets/Scenes/Prototype.unity
+    guid: 7ef7f543f0c29b84f89b967c1b46aeeb
+  - enabled: 1
+    path: Assets/Scenes/Maps/Map_Foundry.unity
+    guid: c1e0a1f68d974e24d9d2debe6051b248
+  - enabled: 1
+    path: Assets/Scenes/Maps/Map_NeonYard.unity
+    guid: ede24257e3bcd2d4093aee4ad58c7dec
+  - enabled: 1
+    path: Assets/Scenes/Maps/Map_Gearworks.unity
+    guid: f688ddf70b9ac9f4c995f663b9a65620
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
