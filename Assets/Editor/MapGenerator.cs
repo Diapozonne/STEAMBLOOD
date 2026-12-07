@@ -106,8 +106,6 @@ public static class MapGenerator
             AssetDatabase.Refresh();
             scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
             var toRemove = scene.GetRootGameObjects().Where(g => Array.IndexOf(RemoveRootNames, g.name) >= 0).ToList();
-            // враги могли лежать внутри удаляемого уровня - перед удалением сохраняем их как префабы
-            if (enemyPrefabs.Count == 0) enemyPrefabs = ExtractEnemyPrefabs(toRemove);
             foreach (var go in toRemove) UnityEngine.Object.DestroyImmediate(go);
         }
         else
@@ -335,58 +333,20 @@ public static class MapGenerator
 
     // ----------------------------------------------------------- игрок
     // ----------------------------------------------------------- враги, портал, волны
-    static readonly string[] EnemyBlacklist =
-        { "spawn", "bullet", "projectile", "rocket", "ragdoll", "corpse", "fx", "effect", "pickup", "drop", "zone", "trigger", "route", "path", "wave", "manager" };
-
-    static bool IsEnemyName(string n)
-    {
-        n = n.ToLowerInvariant();
-        if (!(n.Contains("enemy") || n.Contains("враг"))) return false;
-        return !EnemyBlacklist.Any(b => n.Contains(b));
-    }
-
-    // префабы врагов, которые уже лежат в проекте
+    // Префабы НАСТОЯЩИХ врагов (с EnemyBase). Раньше искали по имени ("enemy") и находили
+    // Resources/Blockouts|Imported/FeralEnemy.prefab, HybridEnemy.prefab - это только модели без ИИ и коллайдеров,
+    // из-за чего враги на картах стояли на месте, а пули летели сквозь них.
+    // Обычно таких префабов в проекте нет: MapWaveSpawner тогда сам собирает врагов в коде.
     static List<GameObject> FindProjectEnemyPrefabs()
     {
         var list = new List<GameObject>();
         foreach (var guid in AssetDatabase.FindAssets("t:Prefab", new[] { "Assets" }))
         {
             string p = AssetDatabase.GUIDToAssetPath(guid);
-            if (!IsEnemyName(Path.GetFileNameWithoutExtension(p))) continue;
             var go = AssetDatabase.LoadAssetAtPath<GameObject>(p);
-            if (go != null && go.GetComponentInChildren<Renderer>(true) != null) list.Add(go);
+            if (go != null && go.GetComponent<Steamblood.EnemyBase>() != null) list.Add(go);
         }
         return list;
-    }
-
-    // враги, стоявшие в сцене внутри удаляемого уровня -> сохраняем как префабы в Assets/Prefabs/Enemies
-    static List<GameObject> ExtractEnemyPrefabs(List<GameObject> roots)
-    {
-        var result = new List<GameObject>();
-        var seen = new HashSet<string>();
-        EnsureFolder("Assets/Prefabs/Enemies");
-        foreach (var r in roots)
-        {
-            foreach (var tr in r.GetComponentsInChildren<Transform>(true))
-            {
-                if (!IsEnemyName(tr.name) || tr.GetComponentInChildren<Renderer>(true) == null) continue;
-                bool nested = false; // берём только верхний объект врага, а не его части
-                for (var p = tr.parent; p != null; p = p.parent)
-                    if (IsEnemyName(p.name)) { nested = true; break; }
-                if (nested) continue;
-
-                string baseName = System.Text.RegularExpressions.Regex.Replace(tr.name, @"[\s_]*(\(\d+\)|\d+)$", "").Trim();
-                if (baseName.Length == 0) baseName = "Enemy";
-                if (!seen.Add(baseName)) continue;
-
-                string pp = "Assets/Prefabs/Enemies/" + baseName + ".prefab";
-                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(pp);
-                if (prefab == null) prefab = PrefabUtility.SaveAsPrefabAsset(tr.gameObject, pp);
-                if (prefab != null) result.Add(prefab);
-            }
-        }
-        if (result.Count > 0) Debug.Log("[MapGenerator] Сохранено префабов врагов: " + result.Count + " (Assets/Prefabs/Enemies)");
-        return result;
     }
 
     static Type FindType(string name)
@@ -453,8 +413,8 @@ public static class MapGenerator
         so.ApplyModifiedPropertiesWithoutUndo();
 
         if (enemies.Count == 0)
-            Debug.LogWarning("[MapGenerator] Врагов не нашли (нет префабов с 'Enemy' в имени и в уровне). " +
-                             "Перетащи префабы врагов в Map_*/MapWaveSpawner -> Enemy Prefabs.");
+            Debug.Log("[MapGenerator] Префабов врагов с EnemyBase нет - MapWaveSpawner соберёт врагов из кода " +
+                      "(SteamWorker, GearHound, NeonSoldier, SparkDrone, Discharger, HybridEnemy).");
     }
 
     static string FindTemplate()

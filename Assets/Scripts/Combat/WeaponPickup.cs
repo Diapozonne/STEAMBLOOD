@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace Steamblood
@@ -50,45 +51,76 @@ namespace Steamblood
                 Use(motor);
         }
 
+        // AfterSceneLoad срабатывает ОДИН раз за запуск приложения - для самой первой сцены.
+        // Prototype загружается из MainMenu позже, поэтому раньше пикапов в нём не было вообще
+        // (в самой сцене они не сохранены) и шаг обучения "Подбери пистолет" нельзя было выполнить.
+        // Теперь слушаем sceneLoaded, как это делает WorldLook.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Boot()
         {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+            SceneManager.sceneLoaded += OnSceneLoaded;
+            PlaceForScene(SceneManager.GetActiveScene());
+        }
+
+        static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            if (mode != LoadSceneMode.Single)
+                return;
+            PlaceForScene(scene);
+        }
+
+        static void PlaceForScene(Scene scene)
+        {
+            if (!scene.IsValid())
+                return;
             if (Object.FindAnyObjectByType<PlayerMotor>() == null)
                 return;
-            string scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+            string name = scene.name;
             var brass = new Color(1f, 0.62f, 0.22f);
-            if (scene == "Prototype")
+            if (name == "Prototype")
             {
-                Place(0, "PickupPistol", "пистолет", "Пистолет", new Vector3(-0.35f, 0.82f, -16.9f), new Color(1f, 0.78f, 0.32f));
-                Place(1, "PickupRifle", "винтовку", "Винтовка", new Vector3(1.15f, 0.82f, 32f), new Color(1f, 0.48f, 0.18f));
-                Place(2, "PickupShotgun", "дробовик", "Дробовик", new Vector3(-1.15f, 0.82f, 190f), new Color(0.35f, 0.9f, 0.95f));
-                Place(4, "PickupRocket", "ракетницу", "Ракетница", new Vector3(1.4f, 0.82f, 188f), brass);
+                Place(scene, 0, "PickupPistol", "пистолет", "Пистолет", new Vector3(-0.35f, 0.82f, -16.9f), new Color(1f, 0.78f, 0.32f));
+                Place(scene, 1, "PickupRifle", "винтовку", "Винтовка", new Vector3(1.15f, 0.82f, 32f), new Color(1f, 0.48f, 0.18f));
+                Place(scene, 2, "PickupShotgun", "дробовик", "Дробовик", new Vector3(-1.15f, 0.82f, 190f), new Color(0.35f, 0.9f, 0.95f));
+                Place(scene, 4, "PickupRocket", "ракетницу", "Ракетница", new Vector3(1.4f, 0.82f, 188f), brass);
             }
-            else if (scene == "Level_1_Factory")
+            else if (name == "Level_1_Factory")
             {
-                Place(0, "PickupPistol", "пистолет", "Пистолет", new Vector3(2.2f, 0.9f, 7f), new Color(1f, 0.78f, 0.32f));
-                Place(1, "PickupRifle", "винтовку", "Винтовка", new Vector3(-4.2f, 0.9f, 46f), new Color(1f, 0.48f, 0.18f));
-                Place(4, "PickupRocket", "ракетницу", "Ракетница", new Vector3(3.2f, 0.9f, 129f), brass);
+                Place(scene, 0, "PickupPistol", "пистолет", "Пистолет", new Vector3(2.2f, 0.9f, 7f), new Color(1f, 0.78f, 0.32f));
+                Place(scene, 1, "PickupRifle", "винтовку", "Винтовка", new Vector3(-4.2f, 0.9f, 46f), new Color(1f, 0.48f, 0.18f));
+                Place(scene, 4, "PickupRocket", "ракетницу", "Ракетница", new Vector3(3.2f, 0.9f, 129f), brass);
             }
-            else if (scene == "Level_2_Slums")
+            else if (name == "Level_2_Slums")
             {
-                Place(0, "PickupPistol", "пистолет", "Пистолет", new Vector3(1.2f, 0.9f, 8f), new Color(1f, 0.78f, 0.32f));
-                Place(1, "PickupRifle", "винтовку", "Винтовка", new Vector3(-1.6f, 0.9f, 66f), new Color(1f, 0.48f, 0.18f));
-                Place(2, "PickupShotgun", "дробовик", "Дробовик", new Vector3(1.4f, 0.9f, 156f), new Color(0.35f, 0.9f, 0.95f));
-                Place(4, "PickupRocket", "ракетницу", "Ракетница", new Vector3(-1.8f, 0.9f, 156f), brass);
+                Place(scene, 0, "PickupPistol", "пистолет", "Пистолет", new Vector3(1.2f, 0.9f, 8f), new Color(1f, 0.78f, 0.32f));
+                Place(scene, 1, "PickupRifle", "винтовку", "Винтовка", new Vector3(-1.6f, 0.9f, 66f), new Color(1f, 0.48f, 0.18f));
+                Place(scene, 2, "PickupShotgun", "дробовик", "Дробовик", new Vector3(1.4f, 0.9f, 156f), new Color(0.35f, 0.9f, 0.95f));
+                Place(scene, 4, "PickupRocket", "ракетницу", "Ракетница", new Vector3(-1.8f, 0.9f, 156f), brass);
             }
-            else if (scene == "Level_3_Fortress")
+            else if (name == "Level_3_Fortress")
             {
-                Place(0, "PickupPistol", "пистолет", "Пистолет", new Vector3(1.4f, 0.9f, 8f), new Color(1f, 0.78f, 0.32f));
-                Place(1, "PickupRifle", "винтовку", "Винтовка", new Vector3(-1.6f, 0.9f, 160f), new Color(1f, 0.48f, 0.18f));
-                Place(2, "PickupShotgun", "дробовик", "Дробовик", new Vector3(1.5f, 0.9f, 164f), new Color(0.35f, 0.9f, 0.95f));
-                Place(4, "PickupRocket", "ракетницу", "Ракетница", new Vector3(2.4f, 0.9f, 164f), brass);
+                Place(scene, 0, "PickupPistol", "пистолет", "Пистолет", new Vector3(1.4f, 0.9f, 8f), new Color(1f, 0.78f, 0.32f));
+                Place(scene, 1, "PickupRifle", "винтовку", "Винтовка", new Vector3(-1.6f, 0.9f, 160f), new Color(1f, 0.48f, 0.18f));
+                Place(scene, 2, "PickupShotgun", "дробовик", "Дробовик", new Vector3(1.5f, 0.9f, 164f), new Color(0.35f, 0.9f, 0.95f));
+                Place(scene, 4, "PickupRocket", "ракетницу", "Ракетница", new Vector3(2.4f, 0.9f, 164f), brass);
             }
         }
 
-        static void Place(int slot, string name, string prompt, string banner, Vector3 position, Color color)
+        static bool ExistsIn(Scene scene, string rootName)
         {
-            if (GameObject.Find(name) != null)
+            var roots = scene.GetRootGameObjects();
+            for (int i = 0; i < roots.Length; i++)
+            {
+                if (roots[i] != null && roots[i].name == rootName)
+                    return true;
+            }
+            return false;
+        }
+
+        static void Place(Scene scene, int slot, string name, string prompt, string banner, Vector3 position, Color color)
+        {
+            if (ExistsIn(scene, name))
                 return;
             var root = new GameObject(name);
             root.transform.position = position;
@@ -135,6 +167,8 @@ namespace Steamblood
             pickup.mark = mark.transform;
             pickup.range = 3.2f;
             pickup.ArmTrigger();
+            // sceneLoaded может прийти, пока активной ещё считается старая сцена - кладём пикап строго в загруженную
+            SceneManager.MoveGameObjectToScene(root, scene);
         }
 
         static GameObject Prop(Transform parent, string name, Vector3 position, Vector3 scale, Color color)
